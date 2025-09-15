@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗词接龙游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">诗词接龙</h1>
+            <p class="subtitle">传承中华诗词文化，体验接龙乐趣</p>
+        </header>
+
+        <div class="game-info">
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">得分</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">连击</span>
+                    <span class="value" id="combo">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">难度</span>
+                    <span class="value" id="difficulty">简单</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="current-poem" id="currentPoem">
+                <div class="poem-text">点击开始游戏</div>
+                <div class="poem-author"></div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="poemInput" placeholder="请输入下一句诗词..." disabled>
+                <button id="submitBtn" disabled>提交</button>
+                <button id="hintBtn" disabled>提示</button>
+            </div>
+
+            <div class="game-controls">
+                <button id="startBtn" class="primary-btn">开始游戏</button>
+                <button id="resetBtn">重新开始</button>
+                <select id="difficultySelect">
+                    <option value="easy">简单</option>
+                    <option value="medium">中等</option>
+                    <option value="hard">困难</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="history" id="history">
+            <h3>接龙历史</h3>
+            <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="rules">
+            <h3>游戏规则</h3>
+            <ul>
+                <li>根据给出的诗句，接出下一句诗词</li>
+                <li>接龙规则：上句的最后一个字要与下句的第一个字相同</li>
+                <li>可以是同一首诗的下一句，也可以是其他诗词的句子</li>
+                <li>连续答对可获得连击奖励</li>
+                <li>使用提示会扣除部分分数</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="poetry-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
